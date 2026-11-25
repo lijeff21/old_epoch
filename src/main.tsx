@@ -1,5 +1,6 @@
 import React from 'react';
 import {createRoot} from 'react-dom/client';
-import StudioPage from './features/studio/pages/StudioPage';
+import App from './app/App';
 import './styles/epoch.css';
-createRoot(document.getElementById('root')!).render(<React.StrictMode><StudioPage/></React.StrictMode>);
+import './styles/warm-tape.css';
+createRoot(document.getElementById('root')!).render(<React.StrictMode><App/></React.StrictMode>);

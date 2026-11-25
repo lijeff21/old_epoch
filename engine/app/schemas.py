@@ -61,3 +61,10 @@ class AudioAnalysisOut(BaseModel):
     swing_ratio_p50: float | None = None
     swing_ratio_p90: float | None = None
 
+
+class AlsIngestOut(BaseModel):
+    id: str
+    file_sha256: str
+    summary_text: str
+    song_graph: dict[str, Any]
+

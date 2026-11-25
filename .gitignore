@@ -2,3 +2,8 @@
 node_modules
 dist
 .vite
+market/data/
+market/.venv/
+market/.venb/
+__pycache__/
+*.py[cod]

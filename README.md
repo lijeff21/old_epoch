@@ -1,8 +1,6 @@
 # Epoch
 
-Epoch is a small personal chapter planner: create time-bounded epochs, write an intention, and track milestones as they move from upcoming to complete. Data persists in the browser using local storage.
-
-This repo also contains an optional local-first backend scaffold in `engine/` that will power future “studio” workflows (LangGraph orchestration, SSE streaming guidance, and integrations).
+Epoch has a Studio for song analysis and a simulated Market for exploring artist and song rankings. Both run locally.
 
 ## Run it
 
@@ -13,27 +11,24 @@ npm install
 npm run dev
 ```
 
-Open the local URL printed by Vite. Use **New epoch** to plan a chapter; use **Add milestone** to set the next step. The microphone button accepts simple spoken epoch creation in browsers that support Web Speech API (Chrome/Edge).
+Open the local URL printed by Vite, then create an account or sign in. Artist accounts can enter Studio and Market; fan accounts can enter Market. Start the Market service for authentication and rankings, and the Engine service for Studio analysis.
 
-## Optional: run the local engine
+## Run the local engine
 
 The engine is a separate Python service used by the Studio prototype UI.
 
 See `engine/README.md`.
 
-## Optional: Ableton Live bridge (MVP)
+## Run the Market service
 
-For a minimal in-Ableton UI that streams guidance from the local engine, and a local bridge that mirrors mixer + device chain into the Epoch UI, see `ableton/max-for-live/`.
+The Market service is a separate local backend with a simulated song exchange and virtual borrowing. It does not handle real money or securities.
 
-Quick start (no Ableton required):
+See `market/README.md`.
 
-```sh
-npm run ableton:mock
-npm run dev
-```
+## Optional: Song analysis engine (MVP)
 
-Then open **Studio → Ableton** to see the device chain + mixer UI.
+This repo includes an optional local engine in `engine/` that can ingest Ableton `.als` files (as data) and power agent-style analysis.
 
 ## Organization
 
-The frontend follows the Voice Activated Organizer POC's feature-oriented organization: `app/` owns app composition and voice intent handling, `features/` owns domain pages, types, and stores, and `components/common/` holds shared UI. MuseMan's layered approach informed the separation of domain data/state from page presentation. The initial version is deliberately local-first and has no backend or external service dependency.
+The frontend is feature-oriented: `app/` owns app composition, `features/` owns domain pages, types, and stores, and `components/common/` holds shared UI. Market and Engine are separate local backend services.

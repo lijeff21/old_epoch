@@ -8,7 +8,9 @@ from pathlib import Path
 
 class Settings(BaseModel):
     # CORS
-    origin: str = os.getenv("EPOCH_ENGINE_ORIGIN", "http://localhost:5173")
+    # Back-compat: EPOCH_ENGINE_ORIGIN is treated as a single origin (or a comma-separated list).
+    # Prefer EPOCH_ENGINE_ORIGINS for explicit multi-origin configuration.
+    origins: list[str] = []
 
     # OpenAI (BYOK)
     openai_api_key: str | None = os.getenv("OPENAI_API_KEY")
@@ -39,5 +41,14 @@ class Settings(BaseModel):
 
 @lru_cache
 def get_settings() -> Settings:
-    return Settings()
+    raw = os.getenv("EPOCH_ENGINE_ORIGINS") or os.getenv("EPOCH_ENGINE_ORIGIN")
+    if raw:
+        origins = [s.strip() for s in raw.split(",") if s.strip()]
+    else:
+        # Default to the common local Vite dev origins.
+        origins = [
+            "http://localhost:5173",
+            "http://127.0.0.1:5173",
+        ]
+    return Settings(origins=origins)
 
